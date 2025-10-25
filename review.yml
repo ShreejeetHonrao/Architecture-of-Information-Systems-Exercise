@@ -1,0 +1,25 @@
+name: ReviewOger CI Pipeline with Metrics
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Install scc
+        run: |
+          curl -sSL https://git.io/scc | sh
+          sudo mv scc /usr/local/bin/
+
+      - name: Run Tests
+        # Replace this with actual test commands for ReviewOger
+        run: ./run_tests.sh
+
+      - name: Upload Metrics
+        uses: actions/upload-artifact@v2
+        with:
+          name: scc-metrics
+          path: scc_metrics.txt
